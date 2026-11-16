@@ -1,0 +1,144 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "TitanRO shared Renovate policy. Every repo's renovate.json extends this (\"github>TitanRO/renovate-config\") and adds only what is specific to it. Weekly run early Monday (UTC); patch/minor updates merge by themselves once the repo's checks pass and the release is 14 days old (renovate/stability-days); majors wait for approval on the Dependency Dashboard and are never merged automatically.",
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "Etc/UTC",
+  "schedule": [
+    "* 0-5 * * 1"
+  ],
+  "automergeSchedule": [
+    "* 0-11 * * 1"
+  ],
+  "minimumReleaseAge": "14 days",
+  "internalChecksFilter": "strict",
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "branchConcurrentLimit": 10,
+  "labels": [
+    "renovate"
+  ],
+  "dependencyDashboard": true,
+  "platformAutomerge": false,
+  "automergeType": "pr",
+  "vulnerabilityAlerts": {
+    "labels": [
+      "renovate",
+      "security"
+    ],
+    "minimumReleaseAge": null,
+    "schedule": [
+      "at any time"
+    ]
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "before 6am on the first day of the month"
+    ],
+    "automerge": true
+  },
+  "travis": {
+    "enabled": false
+  },
+  "packageRules": [
+    {
+      "description": "Patch, minor, digest and pin updates merge by themselves once every check on the PR passes (Renovate merges the PR; repository auto-merge stays off).",
+      "matchUpdateTypes": [
+        "patch",
+        "minor",
+        "digest",
+        "pin",
+        "pinDigest"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Major upgrades wait for approval on the Dependency Dashboard issue, are never merged automatically, and are labelled for review.",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true,
+      "automerge": false,
+      "addLabels": [
+        "needs-review"
+      ]
+    },
+    {
+      "description": "One PR for all non-major npm updates.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "npm non-major"
+    },
+    {
+      "description": "One PR for all non-major Rust crate updates.",
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "Rust crates non-major"
+    },
+    {
+      "description": "One PR for all non-major Composer updates.",
+      "matchManagers": [
+        "composer"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "composer non-major"
+    },
+    {
+      "description": "Our own images are built and pinned by our CI, not Renovate.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "registry.digitalocean.com/**"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "package.json engines ranges are not dependencies to bump.",
+      "matchDepTypes": [
+        "engines"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Stateful or pinned-on-purpose dependencies: the PR is opened, labelled needs-review and left for a person (wiki, database servers and their drivers, game-server base images).",
+      "matchPackageNames": [
+        "mediawiki",
+        "mysql",
+        "mariadb",
+        "postgres",
+        "redis",
+        "valkey",
+        "valkey/valkey",
+        "bitnami/mysql",
+        "bitnami/mariadb",
+        "ubuntu",
+        "debian",
+        "mysql2",
+        "pg",
+        "ioredis",
+        "iovalkey",
+        "doctrine/dbal"
+      ],
+      "automerge": false,
+      "addLabels": [
+        "needs-review"
+      ]
+    }
+  ]
+}
