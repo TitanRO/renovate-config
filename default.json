@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "TitanRO shared Renovate policy. Every repo's renovate.json extends this (\"github>TitanRO/renovate-config\") and adds only what is specific to it. Weekly run early Monday (UTC); patch/minor updates merge by themselves once the repo's checks pass and the release is 14 days old (renovate/stability-days); majors wait for approval on the Dependency Dashboard and are never merged automatically.",
+  "description": "TitanRO shared Renovate policy. Every repo's renovate.json extends this (\"github>TitanRO/renovate-config\") and adds only what is specific to it. Weekly run early Monday (UTC); open PRs are updated only in that window and rebased only on merge conflicts, while security updates are opened, updated and rebased at any time; patch/minor updates merge by themselves once the repo's checks pass and the release is 14 days old (renovate/stability-days); majors wait for approval on the Dependency Dashboard and are never merged automatically.",
   "extends": [
     "config:recommended"
   ],
@@ -11,6 +11,8 @@
   "automergeSchedule": [
     "* 0-11 * * 1"
   ],
+  "updateNotScheduled": false,
+  "rebaseWhen": "conflicted",
   "minimumReleaseAge": "14 days",
   "internalChecksFilter": "strict",
   "prConcurrentLimit": 5,
@@ -30,7 +32,9 @@
     "minimumReleaseAge": null,
     "schedule": [
       "at any time"
-    ]
+    ],
+    "updateNotScheduled": true,
+    "rebaseWhen": "auto"
   },
   "lockFileMaintenance": {
     "enabled": true,
